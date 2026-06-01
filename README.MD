@@ -48,7 +48,7 @@ services:
       - "8080:80"
 
     volumes:
-      #- ./src/config.json:/usr/share/nginx/html/config.json:ro,Z (optional)
+      # - ./src/config.json:/usr/share/nginx/html/config.json:ro,Z (optional)
       - /var/log/suricata/eve.json:/usr/share/nginx/html/eve.json:ro,Z
 
     restart: unless-stopped
