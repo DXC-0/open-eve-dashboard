@@ -41,7 +41,7 @@
 ```
 services:
   open-eve:
-    image: open-eve:latest
+    image: ghcr.io/dxc-0/open-eve-dashboard:latest
     container_name: open-eve-dashboard
 
     ports:
