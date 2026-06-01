@@ -1,0 +1,72 @@
+
+:root {
+    --bg-main: radial-gradient(circle at 50% 0%, #ffffff 0%, #f5f5f7 100%);
+    --bg-panel: rgba(255, 255, 255, 0.75);
+    --bg-panel-header: rgba(255, 255, 255, 0.5);
+    --border-color: rgba(255, 255, 255, 0.8);
+    --border-inner: rgba(0, 0, 0, 0.03);
+    --border-focus: #0071e3;
+    --text-primary: #1d1d1f;
+    --text-secondary: #515154;
+    --text-muted: #86868b;
+    --font-mono: 'JetBrains Mono', monospace;
+    --btn-text-light: #f2f2f7;
+    --btn-text-dark: #161617;
+    --color-crit: #ff3b30;
+    --color-high: #ff9500;
+    --color-med: #5856d6;
+    --color-low: #34c759;
+    --color-info: #0071e3;
+    --blur-intensity: 30px;
+    --panel-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.03),
+                    inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
+    --card-radius: 20px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-main: radial-gradient(circle at 50% 0%, #161617 0%, #000000 100%);
+        --bg-panel: rgba(28, 28, 30, 0.45);
+        --bg-panel-header: rgba(44, 44, 46, 0.3);
+        --border-color: rgba(255, 255, 255, 0.06);
+        --border-inner: rgba(255, 255, 255, 0.04);
+        --text-primary: #f5f5f7;
+        --text-secondary: #a1a1a6;
+        --text-muted: #6e6e73;
+        --panel-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.3),
+                        inset 0 1px 0px 0 rgba(255, 255, 255, 0.1);
+    }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    letter-spacing: -0.022em;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-main);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    padding: 50px 24px;
+    line-height: 1.47059;
+    -webkit-font-smoothing: antialiased;
+}
+
+@keyframes apple-pulse {
+    0%   { opacity: 0.4; transform: scale(0.9); }
+    50%  { opacity: 1;   transform: scale(1.1); }
+    100% { opacity: 0.4; transform: scale(0.9); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes scaleUp {
+    from { transform: scale(0.95); opacity: 0; }
+    to   { transform: scale(1);    opacity: 1; }
+}

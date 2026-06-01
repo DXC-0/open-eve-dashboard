@@ -1,0 +1,227 @@
+
+.mitre-section {
+    margin-top: 12px;
+    margin-bottom: 60px;
+}
+
+.mitre-panel {
+    background: var(--bg-panel);
+    backdrop-filter: blur(var(--blur-intensity));
+    -webkit-backdrop-filter: blur(var(--blur-intensity));
+    border: 1px solid var(--border-color);
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    box-shadow: var(--panel-shadow);
+}
+
+.mitre-panel-header {
+    background: var(--bg-panel-header);
+    padding: 20px 28px;
+    border-bottom: 1px solid var(--border-inner);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.mitre-panel-title {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+}
+
+.mitre-legend {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.mitre-legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 5px;
+}
+
+.mitre-body { padding: 20px 24px; }
+
+.mitre-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.mitre-table th {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    padding: 0 12px 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-inner);
+}
+
+.mitre-table th.th-right  { text-align: right; }
+.mitre-table th.th-center { text-align: center; }
+
+.mitre-row { transition: background 0.2s ease; }
+.mitre-row:hover td { background: rgba(255,255,255,0.55); }
+@media (prefers-color-scheme: dark) {
+    .mitre-row:hover td { background: rgba(255,255,255,0.03); }
+}
+
+.mitre-row td {
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--border-inner);
+    vertical-align: middle;
+    transition: background 0.2s ease;
+}
+.mitre-row:last-child td { border-bottom: none; }
+
+.mitre-tid {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 7px;
+    background: rgba(0, 113, 227, 0.08);
+    color: #0055b3;
+    border: 1px solid rgba(0, 113, 227, 0.18);
+    white-space: nowrap;
+    display: inline-block;
+    text-decoration: none;
+    transition: background 0.15s ease;
+    cursor: pointer;
+}
+.mitre-tid:hover { background: rgba(0, 113, 227, 0.15); }
+@media (prefers-color-scheme: dark) {
+    .mitre-tid {
+        background: rgba(0, 113, 227, 0.12);
+        color: #5aabff;
+        border-color: rgba(0, 113, 227, 0.25);
+    }
+}
+
+.mitre-name-cell { min-width: 200px; }
+
+.mitre-technique-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: block;
+    margin-bottom: 2px;
+}
+
+.mitre-technique-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.mitre-tactic-pill {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.tactic-recon      { background: rgba(88, 86, 214, 0.1);   color: #3a38a0; border: 1px solid rgba(88,86,214,0.2);   }
+.tactic-initial    { background: rgba(255, 59, 48, 0.1);   color: #b52b22; border: 1px solid rgba(255,59,48,0.2);  }
+.tactic-exec       { background: rgba(255, 149, 0, 0.1);   color: #7a4700; border: 1px solid rgba(255,149,0,0.2);  }
+.tactic-persist    { background: rgba(255, 204, 0, 0.1);   color: #6b5200; border: 1px solid rgba(255,204,0,0.2);  }
+.tactic-priv       { background: rgba(175, 82, 222, 0.1);  color: #6b2a9e; border: 1px solid rgba(175,82,222,0.2); }
+.tactic-defense    { background: rgba(0, 199, 190, 0.1);   color: #006b67; border: 1px solid rgba(0,199,190,0.2);  }
+.tactic-lateral    { background: rgba(255, 45, 85, 0.1);   color: #a01840; border: 1px solid rgba(255,45,85,0.2);  }
+.tactic-collection { background: rgba(90, 200, 250, 0.12); color: #1060a0; border: 1px solid rgba(90,200,250,0.25);}
+.tactic-exfil      { background: rgba(52, 199, 89, 0.1);   color: #1a6e35; border: 1px solid rgba(52,199,89,0.2);  }
+.tactic-impact     { background: rgba(255, 69, 0, 0.1);    color: #8a2200; border: 1px solid rgba(255,69,0,0.2);   }
+.tactic-c2         { background: rgba(0, 113, 227, 0.1);   color: #00408a; border: 1px solid rgba(0,113,227,0.2);  }
+.tactic-discovery  { background: rgba(100, 210, 80, 0.1);  color: #2a6a10; border: 1px solid rgba(100,210,80,0.2); }
+.tactic-unknown    { background: rgba(0,0,0,0.04); color: var(--text-muted); border: 1px solid rgba(0,0,0,0.04);   }
+
+@media (prefers-color-scheme: dark) {
+    .tactic-recon      { color: #9d9cf5; }
+    .tactic-initial    { color: #ff7b73; }
+    .tactic-exec       { color: #ffb340; }
+    .tactic-persist    { color: #ffe066; }
+    .tactic-priv       { color: #d08ef5; }
+    .tactic-defense    { color: #5eeae5; }
+    .tactic-lateral    { color: #ff7ca0; }
+    .tactic-collection { color: #7dd8ff; }
+    .tactic-exfil      { color: #5cd97e; }
+    .tactic-impact     { color: #ff8c5a; }
+    .tactic-c2         { color: #5aabff; }
+    .tactic-discovery  { color: #90e060; }
+}
+
+.mitre-bar-cell { width: 220px; }
+
+.mitre-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mitre-bar-track {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(0,0,0,0.06);
+    overflow: hidden;
+}
+@media (prefers-color-scheme: dark) {
+    .mitre-bar-track { background: rgba(255,255,255,0.07); }
+}
+
+.mitre-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #0071e3, #5856d6);
+    transition: width 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.mitre-pct {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    min-width: 36px;
+    text-align: right;
+}
+
+.mitre-count {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(0,0,0,0.04);
+    padding: 4px 10px;
+    border-radius: 16px;
+    color: var(--text-primary);
+    border: 1px solid rgba(0,0,0,0.03);
+    white-space: nowrap;
+}
+@media (prefers-color-scheme: dark) {
+    .mitre-count {
+        background: rgba(255,255,255,0.05);
+        border-color: rgba(255,255,255,0.03);
+    }
+}
+
+.mitre-empty {
+    text-align: center;
+    padding: 60px 0;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+@media (max-width: 1024px) {
+    .mitre-bar-cell { width: 140px; }
+}

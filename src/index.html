@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self';
+               script-src 'self' 'unsafe-inline';
+               style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+               font-src https://fonts.gstatic.com;
+               img-src 'self';
+               connect-src 'self';
+               base-uri 'self';
+               form-action 'self';">
+
+<title>Open EVE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/mitre.css">
+<link rel="stylesheet" href="css/modals.css">
+</head>
+
+<body>
+<div class="container">
+
+    <header class="app-header">
+        <div class="brand-section">
+            <img src="icon.png" alt="Open EVE Logo" class="brand-logo">
+            <div class="brand-text-group">
+                <h1 class="brand-title">OPEN EVE<span> DASHBOARD</span></h1>
+                <span class="brand-subtitle">SURICATA IDS viewer</span>
+            </div>
+        </div>
+        <div class="header-actions">
+            <a href="https://github.com/DXC-0" target="_blank" rel="noopener noreferrer" class="btn-config-trigger">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                </svg>
+                GitHub
+            </a>
+
+            <button class="btn-config-trigger" id="btnRawLogs" onclick="openRawLogModal()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <polyline points="10 9 9 9 8 9"/>
+                </svg>
+                Raw Logs
+            </button>
+            <button class="btn-config-trigger" id="btnConfig" onclick="openConfigModal()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+                Configuration
+            </button>
+            <div class="system-status">
+                <div class="status-indicator" id="statusIndicator"></div>
+                <span id="statusText">Initializing...</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="metrics-bar">
+        <div class="metric-widget crit">
+            <span class="metric-label">Critical</span>
+            <span class="metric-value" id="countCrit">0</span>
+        </div>
+        <div class="metric-widget high">
+            <span class="metric-label">High</span>
+            <span class="metric-value" id="countHigh">0</span>
+        </div>
+        <div class="metric-widget med">
+            <span class="metric-label">Medium</span>
+            <span class="metric-value" id="countMed">0</span>
+        </div>
+        <div class="metric-widget low">
+            <span class="metric-label">Low</span>
+            <span class="metric-value" id="countLow">0</span>
+        </div>
+    </section>
+
+    <main class="dashboard-grid">
+        <div class="panel">
+            <div class="panel-header"><h2 class="panel-title">Top Alerts</h2></div>
+            <div id="containerSignatures" class="panel-body"></div>
+        </div>
+        <div class="panel">
+            <div class="panel-header"><h2 class="panel-title">Live Alerts</h2></div>
+            <div id="containerCriticalLogs" class="panel-body"></div>
+        </div>
+    </main>
+
+    <main class="dashboard-grid">
+        <div class="panel">
+            <div class="panel-header"><h2 class="panel-title">Top Impacted Assets</h2></div>
+            <div id="containerSrcIPs" class="panel-body"></div>
+        </div>
+        <div class="panel">
+            <div class="panel-header"><h2 class="panel-title">Top Destination IP</h2></div>
+            <div id="containerDestIPs" class="panel-body"></div>
+        </div>
+    </main>
+
+    <section class="mitre-section">
+        <div class="mitre-panel">
+            <div class="mitre-panel-header">
+                <span class="mitre-panel-title">Top Techniques by Alert Volume</span>
+                <div class="mitre-legend">
+                    <span><span class="mitre-legend-dot" style="background:#0071e3;"></span>% of total alerts</span>
+                    <span id="mitreTotalCount" style="color: var(--text-muted); font-size:12px;"></span>
+                </div>
+            </div>
+            <div class="mitre-body">
+                <table class="mitre-table">
+                    <tbody id="mitreTableBody">
+                        <tr><td colspan="5" class="mitre-empty">Awaiting data…</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<div class="modal-mask" id="toolsModal">
+    <div class="modal-container">
+        <div class="modal-header"><h4>Investigation Ecosystem Tools</h4></div>
+        <div class="modal-body">
+            <div class="tools-grid">
+                <a href="https://www.hybrid-analysis.com/" target="_blank" rel="noopener noreferrer" class="tool-item">
+                    <span>Hybrid Analysis</span><span class="tool-meta">Free Malware Sandbox ↗</span>
+                </a>
+                <a href="https://any.run/" target="_blank" rel="noopener noreferrer" class="tool-item">
+                    <span>ANY.RUN</span><span class="tool-meta">Interactive Sandbox ↗</span>
+                </a>
+                <a href="https://tria.ge/" target="_blank" rel="noopener noreferrer" class="tool-item">
+                    <span>Hatching Triage</span><span class="tool-meta">Automated Analysis ↗</span>
+                </a>
+                <a href="https://www.cyberchief.com/" target="_blank" rel="noopener noreferrer" class="tool-item">
+                    <span>Cyberchief</span><span class="tool-meta">Security Vulnerability Scanner ↗</span>
+                </a>
+                <a href="https://urlscan.io/" target="_blank" rel="noopener noreferrer" class="tool-item">
+                    <span>Urlscan.io</span><span class="tool-meta">Website Scanner &amp; Sandbox ↗</span>
+                </a>
+                <a href="https://www.alienvault.com/" target="_blank" rel="noopener noreferrer" class="tool-item">
+                    <span>OTX AlienVault</span><span class="tool-meta">Threat Intelligence Feed ↗</span>
+                </a>
+            </div>
+            <button class="btn-dismiss" onclick="closeToolsModal()" style="margin-top: 20px;">Close Tools</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-mask" id="ipContextModal">
+    <div class="modal-container">
+        <div class="modal-header"><h4>IP Investigation</h4></div>
+        <div class="modal-body">
+            <div class="ip-focus-display">
+                <span id="pivotIpTarget">0.0.0.0</span>
+                <span class="ip-focus-type">Public IPv4</span>
+            </div>
+            <div class="modal-nav-tabs">
+                <button class="nav-tab active" id="tabPivotBtn" onclick="switchModalTab('pivot')">OSINT Pivot</button>
+                <button class="nav-tab" id="tabRawBtn" onclick="switchModalTab('raw')">Raw Alert Logs</button>
+            </div>
+            <div id="tabContentPivot" class="modal-tab-content active">
+                <div class="osint-grid">
+                    <a href="#" id="pivotAbuse" target="_blank" rel="noopener noreferrer" class="osint-item">
+                        <span>AbuseIPDB</span><span class="osint-meta">Abuse Reports ↗</span>
+                    </a>
+                    <a href="#" id="pivotVT" target="_blank" rel="noopener noreferrer" class="osint-item">
+                        <span>VirusTotal</span><span class="osint-meta">DNS/Malware Intel ↗</span>
+                    </a>
+                    <a href="#" id="pivotTalos" target="_blank" rel="noopener noreferrer" class="osint-item">
+                        <span>Cisco Talos</span><span class="osint-meta">Global IP Reputation ↗</span>
+                    </a>
+                    <a href="#" id="pivotShodan" target="_blank" rel="noopener noreferrer" class="osint-item">
+                        <span>Shodan Engine</span><span class="osint-meta">Ports &amp; Services Footprint ↗</span>
+                    </a>
+                </div>
+            </div>
+            <div id="tabContentRaw" class="modal-tab-content" style="margin-bottom: 24px;">
+                <div id="rawLogOutput" class="raw-log-container"></div>
+            </div>
+            <button class="btn-dismiss" onclick="closePivotModal()">Close Session</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-mask" id="rawLogModal">
+    <div class="modal-container raw-log-modal-container">
+        <div class="modal-header" style="flex-shrink:0;">
+            <h4>Raw Alert Stream</h4>
+            <span style="font-size:12px;color:var(--text-muted);margin-top:2px;" id="rawLogCount"></span>
+        </div>
+        <div class="raw-log-search-bar">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="raw-log-search-icon">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="rawLogSearch" class="raw-log-search-input" placeholder="Filter by keyword, IP, signature…" autocomplete="off" spellcheck="false">
+            <button id="rawLogSearchClear" class="raw-log-search-clear" onclick="clearRawLogSearch()" aria-label="Clear search">✕</button>
+        </div>
+        <div class="raw-log-viewer-body" id="rawLogViewerBody"></div>
+        <div style="padding:16px 24px;flex-shrink:0;border-top:1px solid var(--border-inner);">
+            <button class="btn-dismiss" onclick="closeRawLogModal()">Close</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-mask" id="configModal">
+    <div class="modal-container" style="max-width: 540px;">
+        <div class="modal-header"><h4>Configuration</h4></div>
+        <div class="modal-body">
+            <div class="config-current-display">
+                <span class="config-current-label">Active source</span>
+                <span class="config-current-value" id="configCurrentDisplay">Detecting…</span>
+            </div>
+            <p class="config-hint" style="margin-top:0;">
+                The source is resolved automatically.
+                <br/>
+                <br><strong></strong> <code>eve.json</code> or <code>/var/log/suricata/eve.json</code>.
+                <br><strong></strong> <code>config.json</code> to override.
+            </p>
+            <hr class="config-section-divider">
+            <button class="btn-dismiss" onclick="closeConfigModal()">Close</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/mitre-db.js"></script>
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/render.js"></script>
+<script src="js/modals.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
